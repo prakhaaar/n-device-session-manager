@@ -1,65 +1,69 @@
-import Image from "next/image";
+"use client";
+
+import { motion } from "framer-motion";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <main className="relative min-h-screen flex flex-col overflow-hidden bg-linear-to-b from-gray-50 via-white to-indigo-50 text-gray-900 font-[Inter]">
+      {/* ===== Subtle Animated Background ===== */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,var(--tw-gradient-stops))] from-indigo-100/40 via-white to-blue-50/40 animate-pulse-slow"></div>
+
+      {/* ===== Floating Soft Glows ===== */}
+      <div className="absolute top-[12%] left-[8%] w-80 h-80 bg-blue-200/40 rounded-full blur-3xl opacity-50 animate-float-slow" />
+      <div className="absolute bottom-[15%] right-[10%] w-100 h-100 bg-indigo-200/40 rounded-full blur-3xl opacity-50 animate-float-slower" />
+
+      {/* ===== Navbar ===== */}
+      <Header />
+
+      {/* ===== Hero Section ===== */}
+      <section className="flex-1 flex flex-col items-center justify-center text-center px-6 relative z-10">
+        <motion.div
+          initial={{ opacity: 0, y: 25 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          className="relative bg-white/70 backdrop-blur-xl border border-zinc-200 rounded-3xl shadow-lg px-10 py-12 max-w-3xl"
+        >
+          <motion.h1
+            className="text-5xl md:text-6xl font-semibold mb-6 bg-linear-to-r from-gray-700 via-gray-800 to-black bg-clip-text text-transparent tracking-tight leading-tight"
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2, duration: 0.8 }}
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            Secure Access. Limited to 3 Devices.
+          </motion.h1>
+
+          <motion.p
+            className="text-gray-700 text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed font-normal"
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.4, duration: 0.8 }}
           >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+            Experience seamless security with Next.js and Auth0. Manage login
+            concurrency efficiently — allowing only three devices per account (N
+            = 3).
+          </motion.p>
+
+          <motion.div
+            className="flex flex-wrap justify-center gap-4"
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.6, duration: 0.8 }}
+          >
+            <Link href="/login">
+              <Button className="bg-linear-to-r from-indigo-600 via-blue-600 to-sky-500 hover:from-indigo-700 hover:to-sky-600 text-white px-8 py-4 text-base rounded-xl shadow-md hover:shadow-lg transition-all duration-200">
+                Login with Auth0
+              </Button>
+            </Link>
+          </motion.div>
+        </motion.div>
+      </section>
+
+      {/* ===== Footer ===== */}
+      <Footer />
+    </main>
   );
 }
